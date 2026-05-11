@@ -41,6 +41,13 @@ This repository is a collection of AI skills for LLMs and Agents.
 - [flutter-freezed-unions](./skills/flutter-freezed-unions/SKILL.md): Sealed classes and Dart 3 pattern matching.
 - [flutter-freezed-custom](./skills/flutter-freezed-custom/SKILL.md): Custom methods, getters, and decorators (@Assert, @JsonKey).
 
+### Drift (Flutter)
+- [flutter-drift-setup](./skills/flutter-drift-setup/SKILL.md): Installation, table definitions, and code generation.
+- [flutter-drift-queries](./skills/flutter-drift-queries/SKILL.md): CRUD operations, fluent API, and reactive streams.
+- [flutter-drift-sql](./skills/flutter-drift-sql/SKILL.md): Type-safe SQL in .drift files and custom mapping.
+- [flutter-drift-migrations](./skills/flutter-drift-migrations/SKILL.md): Versioning, Migrator APIs, and automated tests.
+- [flutter-drift-advanced](./skills/flutter-drift-advanced/SKILL.md): DAOs, Type Converters, and Isolates support.
+
 ## Structure
 
 - `skills/`: Contains the definitions and source code for various AI skills.
