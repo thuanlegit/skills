@@ -35,6 +35,12 @@ This repository is a collection of AI skills for LLMs and Agents.
 - [flutter-supabase-functions](./skills/flutter-supabase-functions/SKILL.md): Edge Functions invocation.
 - [flutter-supabase-storage](./skills/flutter-supabase-storage/SKILL.md): File storage and management.
 
+### Freezed (Flutter)
+- [flutter-freezed-setup](./skills/flutter-freezed-setup/SKILL.md): Installation, code generation, and required headers.
+- [flutter-freezed-classes](./skills/flutter-freezed-classes/SKILL.md): Factory constructors, @Default, and deep copyWith.
+- [flutter-freezed-unions](./skills/flutter-freezed-unions/SKILL.md): Sealed classes and Dart 3 pattern matching.
+- [flutter-freezed-custom](./skills/flutter-freezed-custom/SKILL.md): Custom methods, getters, and decorators (@Assert, @JsonKey).
+
 ## Structure
 
 - `skills/`: Contains the definitions and source code for various AI skills.
