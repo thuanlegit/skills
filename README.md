@@ -48,6 +48,17 @@ This repository is a collection of AI skills for LLMs and Agents.
 - [flutter-drift-migrations](./skills/flutter-drift-migrations/SKILL.md): Versioning, Migrator APIs, and automated tests.
 - [flutter-drift-advanced](./skills/flutter-drift-advanced/SKILL.md): DAOs, Type Converters, and Isolates support.
 
+### Design Flows
+- [design-page](./skills/design-page/SKILL.md): New or redesigned public web page - direction, brief gate, build, anti-slop, technical audit, polish.
+- [design-screen](./skills/design-screen/SKILL.md): New or redesigned app screen (web, iOS/Android, Flutter) - task discovery, Operate-mode design, build, audits, polish.
+- [design-redesign](./skills/design-redesign/SKILL.md): Replacing an existing page or screen's visual world - audit the incumbent, choose a replacement, brief gate, build.
+- [design-audit](./skills/design-audit/SKILL.md): Read-only audit returning one prioritized fix plan - anti-slop, heuristic, technical, and micro-craft passes.
+
+These four are thin orchestrators: they fix phase order and stop gates and delegate the work to the supporting design skills (`impeccable`, `no-ai-design-slop`, `frontend-design`, `prototype`), which are not part of this repository.
+
+### Writing (Vietnamese)
+- [humanizer-vi](./skills/humanizer-vi/SKILL.md): Write and edit natural Vietnamese - removes translationese, empty phrasing, flat rhythm, and register mismatch while preserving the author's voice.
+
 ## Structure
 
 - `skills/`: Contains the definitions and source code for various AI skills.
@@ -58,4 +69,4 @@ This repository is a collection of AI skills for LLMs and Agents.
 - Improve documentation and examples for each skill.
 
 ---
-*Last updated: May 11, 2026*
+*Last updated: December 11, 2026*
