@@ -1,0 +1,163 @@
+version: "0.6.0"
+language: vi
+principle: >
+  Một tín hiệu đơn lẻ không đủ để sửa. Luôn xét cụm tín hiệu trên toàn đoạn,
+  register, kênh giao tiếp và quy tắc bảo toàn trước khi can thiệp.
+
+patterns:
+  - id: translationese_mot_cach
+    category: translationese
+    severity: medium
+    action_default: rewrite_when_clustered
+    description: "Lạm dụng cụm 'một cách + tính từ' do dịch sát phó từ -ly tiếng Anh."
+    signals:
+      - "một cách nhanh chóng"
+      - "một cách hiệu quả"
+      - "một cách đáng kể"
+      - "một cách dễ dàng"
+      - "một cách rõ ràng"
+    keep_when:
+      - "Cụm từ mang nhịp nhấn có chủ ý trong văn biểu cảm hoặc trích dẫn."
+    rewrite_strategy: "Bỏ 'một cách', dùng trực tiếp tính từ/phó từ hoặc động từ cụ thể hơn."
+
+  - id: translationese_passive_boi
+    category: translationese
+    severity: medium
+    action_default: rewrite_when_heavy
+    description: "Bị động kiểu 'được/bị + V + bởi + X' làm câu nặng và ngược thói quen tiếng Việt."
+    signals:
+      - "được thực hiện bởi"
+      - "được viết bởi"
+      - "được phát triển bởi"
+      - "được phê duyệt bởi"
+    keep_when:
+      - "Văn bản pháp lý, hành chính hoặc học thuật cần cố định đối tượng ở vị trí chủ ngữ."
+    rewrite_strategy: "Chuyển sang câu chủ động hoặc bỏ tác nhân khi ngữ cảnh đã rõ."
+
+  - id: translationese_dummy_subject
+    category: translationese
+    severity: medium
+    action_default: rewrite
+    description: "Chủ ngữ giả dịch từ 'It is [adj] to...'."
+    signals:
+      - "thật quan trọng để"
+      - "thật dễ dàng để"
+      - "thật khó để phủ nhận"
+      - "điều quan trọng là cần lưu ý rằng"
+    keep_when:
+      - "Lời thoại nhân vật hoặc câu cảm thán tự nhiên."
+    rewrite_strategy: "Nêu thẳng hành động hoặc điểm cần lưu ý."
+
+  - id: nominalization_heavy
+    category: structure
+    severity: high
+    action_default: rewrite
+    description: "Danh hóa cụm động từ bằng 'việc', 'sự', 'tính', 'quá trình' khiến câu chậm và nặng."
+    signals:
+      - "thực hiện việc"
+      - "tiến hành việc"
+      - "phục vụ cho việc"
+      - "đóng vai trò quan trọng trong việc"
+      - "mang lại sự cải thiện"
+    keep_when:
+      - "Danh từ hóa là thuật ngữ chuyên ngành hoặc tiêu đề mục tra cứu."
+    rewrite_strategy: "Khôi phục động từ chính và rút gọn lớp danh hóa rỗng."
+
+  - id: han_viet_pleonasm
+    category: lexical
+    severity: medium
+    action_default: rewrite
+    description: "Lặp nghĩa giữa từ Hán-Việt và từ thuần Việt."
+    signals:
+      - "nguyên nhân lý do"
+      - "tiến hành thực hiện"
+      - "kết quả cuối cùng"
+      - "tối ưu hóa nhất"
+      - "lần đầu tiên mới"
+    keep_when:
+      - "'cuối cùng' dùng để phân biệt với kết quả sơ bộ/trung gian trong cùng ngữ cảnh."
+    rewrite_strategy: "Giữ một lớp từ khớp với register của văn bản."
+
+  - id: connector_overload
+    category: cohesion
+    severity: medium
+    action_default: rewrite_when_clustered
+    description: "Mở đầu nhiều câu liên tiếp bằng từ nối cứng kiểu bài luận."
+    signals:
+      - "Tuy nhiên,"
+      - "Hơn nữa,"
+      - "Bên cạnh đó,"
+      - "Ngoài ra,"
+      - "Do đó,"
+      - "Vì vậy,"
+      - "Nhìn chung,"
+    keep_when:
+      - "Văn bản lập luận dài cần đánh dấu ranh giới chuyển hướng rõ ràng và mật độ thấp."
+    rewrite_strategy: "Dùng cặp hô ứng thuần Việt (tuy... nhưng..., vì... nên...) hoặc đặt hai câu sát nhau để ý tự nối."
+
+  - id: formulaic_opening
+    category: formulaic
+    severity: high
+    action_default: rewrite
+    description: "Mở bài sáo rỗng, trì hoãn thông tin chính."
+    signals:
+      - "Trong bối cảnh hiện nay"
+      - "Trong kỷ nguyên số"
+      - "Không thể phủ nhận rằng"
+      - "Trong bài viết này, chúng ta sẽ cùng tìm hiểu"
+    keep_when:
+      - "Cụm mở đầu chứa mốc thời gian hoặc phạm vi bối cảnh bắt buộc cho lập luận sau đó."
+    rewrite_strategy: "Cắt lớp mở đầu, đưa thẳng thông tin hoặc vấn đề cốt lõi lên câu đầu."
+
+  - id: formulaic_contrast_loop
+    category: formulaic
+    severity: medium
+    action_default: rewrite_when_clustered
+    description: "Lặp cấu trúc đối lập dựng sẵn không tạo phân biệt thực chất."
+    signals:
+      - "không chỉ .* mà còn"
+      - "vấn đề không nằm ở .* mà ở"
+      - "không đơn thuần là"
+    keep_when:
+      - "Hai vế phân biệt rõ phạm vi, sửa một hiểu nhầm cụ thể hoặc nêu lập trường tác giả."
+    rewrite_strategy: "Nêu thẳng ý chính hoặc thay bằng 'vừa... vừa...' nếu hai vế thực sự song hành."
+
+  - id: echo_conclusion
+    category: formulaic
+    severity: medium
+    action_default: rewrite
+    description: "Câu kết đoạn chỉ lặp lại nội dung vừa nêu mà không thêm kết luận hay hành động mới."
+    signals:
+      - "Tóm lại,"
+      - "Như vậy, có thể thấy"
+      - "Điều này cho thấy tầm quan trọng của"
+    keep_when:
+      - "Người đọc cần mục tóm tắt tra cứu nhanh hoặc đoạn chốt lập luận nhiều bước."
+    rewrite_strategy: "Lược bỏ câu tiếng vọng; dừng ngay ở chi tiết hoặc hành động có giá trị cuối cùng."
+
+  - id: assistant_leakage
+    category: safety_and_voice
+    severity: blocker
+    action_default: remove
+    description: "Rò rỉ giọng trợ lý AI vào văn bản đích."
+    signals:
+      - "Nếu bạn muốn, tôi có thể"
+      - "Hy vọng thông tin trên hữu ích"
+      - "Đây là một câu hỏi rất hay"
+      - "Dưới đây là bản viết lại"
+    keep_when:
+      - "Kênh chăm sóc khách hàng có chủ đích giữ câu mời hỗ trợ theo kịch bản."
+    rewrite_strategy: "Xóa hoàn toàn khỏi văn bản đầu ra."
+
+  - id: particle_spam
+    category: conversational
+    severity: low
+    action_default: rewrite_when_clustered
+    description: "Rải tiểu từ tình thái ('nhé', 'nhỉ', 'ạ') máy móc ở cuối mọi câu."
+    signals:
+      - "nhé!"
+      - "nha!"
+      - "ạ!"
+    keep_when:
+      - "Phù hợp giọng nhân vật, kênh chat thân mật và mật độ tự nhiên."
+    rewrite_strategy: "Giữ tối đa 1-2 tiểu từ ở vị trí chốt ý hoặc chuyển sắc thái trong một đoạn ngắn."
